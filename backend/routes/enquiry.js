@@ -42,5 +42,14 @@ router.get('/', async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 });
+router.delete('/:id', async (req, res) => {
+  try {
+    await Enquiry.destroy({ where: { id: req.params.id } });
+    res.json({ success: true, message: 'Enquiry deleted' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+});
 
 module.exports = router;
